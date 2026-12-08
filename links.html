@@ -67,6 +67,8 @@ details summary{cursor:pointer;color:var(--gold)}
   <h1>Invitation Link Banao</h1>
   <p class="sub">Naam likhein, taqreeb chunein, WhatsApp par bhej dein. Koi file upload nahi karni.</p>
 
+  <div class="box" id="sv" hidden><p class="hint" id="svs" style="margin:0"></p><div class="btns" id="svbw"><button class="b p" id="svb">Ab save karein</button></div></div>
+
   <div class="tabs"><button id="t1" class="on">Aik mehmaan</button><button id="t2">Bohat se mehmaan (list)</button></div>
 
   <!-- AIK MEHMAAN -->
@@ -134,6 +136,9 @@ Bilal Ahmad, بلال احمد, 1, w"></textarea>
     <label>WhatsApp message <small>— {naam}, {taqreeb} aur {link} khud lag jayenge</small></label>
     <textarea id="msg" style="min-height:96px"></textarea>
     <div class="btns"><button class="b" id="rst">Wapas asal par</button></div>
+    <label>GitHub chabi (token) <small>— Urdu naam khud website par save karne ke liye. Har computer/phone par aik dafa.</small></label>
+    <input id="tok" type="password" autocomplete="off" placeholder="github_pat_...">
+    <p class="hint">Yeh chabi sirf isi browser mein rehti hai, kahin aur nahi jati.</p>
   </details>
 </div>
 <div class="toast" id="toast">Copy ho gaya ✓</div>
@@ -170,19 +175,23 @@ function phone(p){p=(p||"").replace(/\D/g,"");if(!p)return "";if(/^00/.test(p))p
 function title(n){return n.split(" ").map(function(x){return x.charAt(0).toUpperCase()+x.slice(1).toLowerCase()}).join(" ")}
 function evNorm(s){s=(s||"").toLowerCase();var o="";if(/m/.test(s))o+="m";if(/b/.test(s))o+="b";if(/w/.test(s))o+="w";return o}
 var NAMES=window.NAMES||{};
+/* Urdu naam link mein nahi jata: website ki names.js mein khud save hota hai */
+var PEND={};try{PEND=JSON.parse(get("bc_pend")||"{}")||{}}catch(e){PEND={}}
+var DB={};Object.keys(NAMES).forEach(function(k){DB[k]=NAMES[k]});Object.keys(PEND).forEach(function(k){DB[k]=PEND[k]});
 
 /* make one link. o = {n,u,f,c,e,p} */
 function make(o){
   var s=slug(o.n);if(!s)return null;
-  var key=(o.f?"mohtarma-":"")+s;
-  if(!o.u&&NAMES[key]&&NAMES[key].u)o.u=NAMES[key].u;    /* purane names.js se Urdu naam */
+  var base0=(o.f?"mohtarma-":"")+s,key=base0,ent=null,i=2;
+  if(!o.u){if(DB[base0]&&DB[base0].u)o.u=DB[base0].u}          /* pehle se mojood naam */
+  else{while(DB[key]&&DB[key].u!==o.u)key=base0+"-"+(i++);       /* aik hi English naam, alag Urdu */
+    if(!DB[key])ent={u:o.u,r:title(o.n)}}
   var e=evNorm(o.e)||"b",code=e+o.c+"-"+key;
-  if(o.u)code+="~"+encodeURIComponent(o.u.replace(/\s+/g,"-"));
   var link=base()+"?"+code;
   var tag=o.u?((o.f?"محترمہ ":"جناب ")+o.u+(o.f?" صاحبہ":" صاحب")):((o.f?"Mohtarma ":"Janab ")+title(o.n)+(o.f?" Sahiba":" Sahab"));
   var greet=(o.f?"Mohtarma ":"")+title(o.n)+(o.f?" Sahiba":" Sb");
   var txt=$("msg").value.replace(/\{naam\}/g,greet).replace(/\{taqreeb\}/g,evName(e)+" ki taqreeb").replace(/\{link\}/g,link);
-  return {n:title(o.n),u:o.u,f:o.f,c:o.c,e:e,p:o.p||"",link:link,txt:txt,tag:tag,
+  return {key:key,ent:ent,n:title(o.n),u:o.u,f:o.f,c:o.c,e:e,p:o.p||"",link:link,txt:txt,tag:tag,
     sub:o.u?CU[o.c]:CR[o.c],evl:o.u?evUrdu(e):evName(e),
     wa:"https://wa.me/"+(o.p||"")+"?text="+encodeURIComponent(txt)}
 }
@@ -190,6 +199,42 @@ function make(o){
 function toast(m){var t=$("toast");t.textContent=m||"Copy ho gaya ✓";t.classList.add("on");setTimeout(function(){t.classList.remove("on")},1400)}
 function copy(t){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){toast()},function(){fb(t)})}else fb(t)}
 function fb(t){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");toast()}catch(e){}a.remove()}
+
+/* Urdu naam website par save (GitHub API) */
+var REPO="sail-hindi/aleeza-haris-wedding",busy=false,tries=0;
+$("tok").value=get("bc_tok")||"";
+$("tok").onchange=function(){put("bc_tok",this.value.trim());sync()};
+function tok(){return (get("bc_tok")||"").trim()}
+function b64e(s){return btoa(unescape(encodeURIComponent(s)))}
+function b64d(s){return decodeURIComponent(escape(atob(s.replace(/\s/g,""))))}
+function svShow(st,code){
+  var n=Object.keys(PEND).length,el=$("svs"),m="";
+  if(st==="busy")m="Urdu naam website par save ho rahe hain…";
+  else if(st==="ok"&&!n)m="✓ Urdu naam website par save ho gaye. Card par 1–2 minute mein nazar aayenge.";
+  else if(n&&!tok())m="<b style=\"color:#f0a35a\">"+n+" Urdu naam abhi website par save nahi huay.</b> Neeche <b>Settings</b> mein GitHub chabi daalein, phir yeh khud save ho jayenge. Tab tak in mehmaanon ke card par naam English mein aayega.";
+  else if(n&&st==="err")m="<b style=\"color:#ff9d9d\">"+n+" Urdu naam save nahi ho sake</b> — "+(code===401||code===403||code===404?"GitHub chabi ghalat hai ya us ki muddat khatam ho gayi.":"internet check karein aur dobara koshish karein.");
+  else if(n)m=n+" Urdu naam save hone baaqi hain.";
+  $("sv").hidden=!m;el.innerHTML=m;$("svbw").hidden=!n||st==="busy";
+  if(st==="ok"&&!n)setTimeout(function(){if(!Object.keys(PEND).length)$("sv").hidden=true},8000)}
+function commit(r){if(r&&r.ent&&!DB[r.key]){DB[r.key]=r.ent;PEND[r.key]=r.ent;put("bc_pend",JSON.stringify(PEND));sync()}}
+function sync(){
+  if(!Object.keys(PEND).length){svShow();return}
+  if(!tok()){svShow("need");return}
+  if(busy)return;busy=true;svShow("busy");
+  var api="https://api.github.com/repos/"+REPO+"/contents/names.js",hd={"Authorization":"Bearer "+tok(),"Accept":"application/vnd.github+json"};
+  var send=JSON.parse(JSON.stringify(PEND));
+  fetch(api+"?ref=main&t="+Date.now(),{headers:hd,cache:"no-store"}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){
+    var txt=b64d(j.content),obj={};
+    try{obj=JSON.parse(txt.slice(txt.indexOf("{"),txt.lastIndexOf("}")+1))}catch(e){obj={}}
+    Object.keys(send).forEach(function(k){if(!obj[k])obj[k]=send[k]});
+    var o={};Object.keys(obj).sort().forEach(function(k){o[k]=obj[k]});
+    var out="/* Urdu naam — links.html is file ko khud update karta hai. Haath se mat badlein. */\nwindow.NAMES="+JSON.stringify(o,null,1)+";\n";
+    return fetch(api,{method:"PUT",headers:hd,body:JSON.stringify({message:"Urdu naam: "+Object.keys(send).join(", "),content:b64e(out),sha:j.sha,branch:"main"})})
+  }).then(function(r){if(!r.ok)throw r.status;
+    Object.keys(send).forEach(function(k){delete PEND[k]});put("bc_pend",JSON.stringify(PEND));busy=false;tries=0;
+    if(Object.keys(PEND).length)sync();else svShow("ok")
+  }).catch(function(e){busy=false;if((e===409||e===422)&&tries<3){tries++;setTimeout(sync,1500);return}tries=0;svShow("err",e)})}
+$("svb").onclick=function(){tries=0;sync()};
 
 /* history */
 var H=[];try{H=JSON.parse(get("bc_hist")||"[]")||[]}catch(e){H=[]}
@@ -247,9 +292,9 @@ function upd(){
 $("u").addEventListener("change",function(){var v=fixU(this.value);if(v!==this.value){this.value=v;upd()}});
 $("n").addEventListener("change",function(){var cn=clean(this.value),k=((segVal("g")==="f"||cn.f)?"mohtarma-":"")+slug(cn.n);if(!$("u").value.trim()&&NAMES[k]&&NAMES[k].u){$("u").value=NAMES[k].u;upd()}});
 ["n","u","ph"].forEach(function(i){$(i).addEventListener("input",upd)});
-$("cp").onclick=function(){if(cur){save(cur);copy(cur.txt)}};
-$("wa").addEventListener("click",function(){save(cur)});
-$("op").addEventListener("click",function(){save(cur)});
+$("cp").onclick=function(){if(cur){commit(cur);save(cur);copy(cur.txt)}};
+$("wa").addEventListener("click",function(){commit(cur);save(cur)});
+$("op").addEventListener("click",function(){commit(cur);save(cur)});
 $("clr").onclick=function(){$("n").value="";$("u").value="";$("ph").value="";setSeg("g","m");setSeg("c","1");upd();$("n").focus()};
 
 /* tabs */
@@ -274,7 +319,7 @@ $("gen").onclick=function(){
       else if(!o.n){var cn=clean(x);o.n=cn.n;o.f=cn.f}
     });
     var r=o.n?make(o):null;
-    if(r){save(r);rows.push(r)}else bad.push(i+1)
+    if(r){commit(r);save(r);rows.push(r)}else bad.push(i+1)
   });
   var tb=$("tb");tb.innerHTML="";
   rows.forEach(function(r,i){tb.appendChild(row(r,[{text:i+1},{text:r.tag+" — "+r.sub+" · "+r.evl,cls:r.u?"ur":""},{el:acts(r)}]))});
@@ -283,7 +328,7 @@ $("gen").onclick=function(){
   if(!rows.length&&!bad.length)$("e2").textContent="Pehle list mein naam likhein."
 };
 
-drawH();upd();
+drawH();upd();sync();
 })();
 </script>
 </body>
