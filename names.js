@@ -1,4 +1,4 @@
-/* Urdu naam — links.html se bani file. Isay index.html ke saath GitHub par upload karein. */
+/* Urdu naam — links.html is file ko khud update karta hai. Haath se mat badlein. */
 window.NAMES={
  "abdul-razzaq": {
   "u": "عبد الرزاق",
@@ -7,6 +7,10 @@ window.NAMES={
  "adeel-ahmad": {
   "u": "عدیل احمد",
   "r": "Adeel Ahmad"
+ },
+ "adeel-ahmad-owaisi": {
+  "u": "عدیل احمد اویسی",
+  "r": "Adeel Ahmad Owaisi"
  },
  "akhlaq": {
   "u": "اخلاق",
