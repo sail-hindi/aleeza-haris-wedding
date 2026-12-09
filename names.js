@@ -20,6 +20,10 @@ window.NAMES={
   "u": "فصیل احمد",
   "r": "Faseel Ahmad"
  },
+ "ghulam-mustafa": {
+  "u": "غلام مصطفی",
+  "r": "Ghulam Mustafa"
+ },
  "haji-ijaz-ahmad": {
   "u": "حاجی اعجاز احمد",
   "r": "Haji Ijaz Ahmad"
