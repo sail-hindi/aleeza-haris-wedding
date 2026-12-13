@@ -11,9 +11,9 @@ window.EVENT={
   "day": "Friday",
   "date": "25 December 2026",
   "time": "6:00 PM – 10:00 PM",
-  "venue": "Fesco Park",
-  "address": "West Canal Road, Faisalabad",
-  "map": "https://www.google.com/maps/search/?api=1&query=Fesco+Park+West+Canal+Road+Faisalabad",
+  "venue": "Mid City Ground",
+  "address": "Mehmoodabad, Tariqabad, Faisalabad",
+  "map": "https://www.google.com/maps/search/?api=1&query=Mid+City+Ground+Mehmoodabad+Tariqabad+Faisalabad",
   "start": "2026-12-25T18:00:00+05:00",
   "end": "2026-12-25T22:00:00+05:00"
  },
@@ -34,12 +34,12 @@ window.EVENT={
   "title": "Walima",
   "day": "Sunday",
   "date": "27 December 2026",
-  "time": "",
+  "time": "6:00 PM – 10:00 PM",
   "venue": "",
   "address": "",
   "map": "",
-  "start": "",
-  "end": ""
+  "start": "2026-12-27T18:00:00+05:00",
+  "end": "2026-12-27T22:00:00+05:00"
  },
  "contacts": [
   {
