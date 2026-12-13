@@ -585,6 +585,8 @@ function setT(n){document.documentElement.setAttribute("data-t",n);PC=TH[n][1];$
 setT(5);
 
 
+/* afraad ka text: f = family, 1 = 1 fard, warna "n afraad" */
+function cntT(c,u){return c==="f"?(u?"بمع اہلِ خانہ":"With family"):(c==="1"?(u?"1 فرد":"1 fard"):(u?c+" افراد":c+" afraad"))}
 /* guest name: #1-name (1=aik fard, 2=do afraad, f=family) ya window.GUEST */
 var UR={"akhlaq": "اخلاق"};
 (function(){
@@ -593,10 +595,10 @@ var UR={"akhlaq": "اخلاق"};
   var k=h.indexOf("~");if(k>-1){uq=h.slice(k+1).replace(/[-_+]+/g," ").replace(/\s+/g," ").trim();h=h.slice(0,k)}
   /* code: har taqreeb ke harf ke baad us ke afraad, jaise mfb2 = Mehndi family, Barat 2.
      Jis harf ke baad number na ho woh agla number leta hai (purana mb2 = dono 2). */
-  var m=null,cd=/^([mbw12f]+)-([a-z0-9-]+)$/i.exec(h);
+  var m=null,cd=/^([mbw0-9f]+)-([a-z0-9-]+)$/i.exec(h);
   window.EVCNT=null;window.EVSEL="mb";
-  if(cd&&/^(?:[mbw]*[12f])+$/i.test(cd[1])){
-    var C={},o="",t,re=/([mbw]*)([12f])/gi;
+  if(cd&&/^(?:[mbw]*(?:[1-9][0-9]?|f))+$/i.test(cd[1])){
+    var C={},o="",t,re=/([mbw]*)([1-9][0-9]?|f)/gi;
     while((t=re.exec(cd[1]))){var ev=(t[1]||"b").toLowerCase();for(var j=0;j<ev.length;j++){if(!C[ev[j]]){C[ev[j]]=t[2].toLowerCase();o+=ev[j]}}}
     window.EVCNT=C;window.EVSEL=o;
     var wOff=!!(window.EVENT&&window.EVENT.walima&&window.EVENT.walima.show===false),vals=[],all=[];
@@ -616,16 +618,16 @@ var UR={"akhlaq": "اخلاق"};
   var tg=document.getElementById("tg"),n=document.getElementById("tgn"),s=document.getElementById("tgs"),b=document.getElementById("tgb"),g=document.getElementById("gin");
   var full,sub,line;
   if(ur){
-    full=(fem?"محترمہ ":"جناب ")+ur+(fem?" صاحبہ":" صاحب");
-    sub=c==="2"?"2 افراد":(c==="f"?"بمع اہلِ خانہ":"1 فرد");
-    line=full+"،\n"+(c==="f"?"آپ اور آپ کے اہلِ خانہ کا انتظار رہے گا":(c==="2"?"آپ اور آپ کے ہمراہ کا انتظار رہے گا":"آپ کا انتظار رہے گا"));
+    full=(fem?"محترمہ ":"جناب ")+ur+(fem?" صاحبہ":(/ و /.test(ur)?" صاحبان":" صاحب"));
+    sub=cntT(c,1);
+    line=full+"،\n"+(c==="f"?"آپ اور آپ کے اہلِ خانہ کا انتظار رہے گا":(c!=="1"?"آپ اور آپ کے ہمراہ کا انتظار رہے گا":"آپ کا انتظار رہے گا"));
     b.textContent="برائے";tg.classList.add("ur");g.classList.add("ur");
     n.className="nm";n.style.fontSize=full.length>26?"15px":(full.length>20?"17px":"19px");
   }else{
     var nm=(en&&en.r)||w.map(function(x){return x.charAt(0).toUpperCase()+x.slice(1)}).join(" ");
-    full=(fem?"Mohtarma ":"Janab ")+nm+(fem?" sahiba":" sahab");
-    sub=c==="2"?"2 afraad":(c==="f"?"with family":"1 fard");
-    line=full+(c==="f"?",\naap aur ahl-e-khana ka intezar rahega":(c==="2"?",\naap aur aap ke hamrah ka intezar rahega":",\naap ka intezar rahega"));
+    full=(fem?"Mohtarma ":"Janab ")+nm+(fem?" sahiba":(/ & | and /i.test(nm)?" sahiban":" sahab"));
+    sub=cntT(c,0).replace("With","with");
+    line=full+(c==="f"?",\naap aur ahl-e-khana ka intezar rahega":(c!=="1"?",\naap aur aap ke hamrah ka intezar rahega":",\naap ka intezar rahega"));
     n.style.fontSize=full.length>30?"17px":(full.length>22?"19px":"22px");
   }
   /* har taqreeb ke alag afraad: lifafe par nahi, andar har taqreeb ke saath */
@@ -666,7 +668,7 @@ var UR={"akhlaq": "اخلاق"};
       '<div class="ev-c"><i>'+CAL+'</i>'+(e.date?'<small>'+esc(e.day||"")+'</small><b>'+esc(dShort)+'</b>':'<b>Jald</b><small>bataya jayega</small>')+'</div></div>';
     var where=e.venue?'<p class="ev-v"><em>Venue:</em> '+esc(e.venue)+(e.address?'<span>'+esc(e.address)+'</span>':'')+'</p>':'<p class="ev-v"><em>Venue:</em> jald bataya jayega</p>';
     var btns=(e.map?'<a class="ev-b ev-map" target="_blank" rel="noopener" href="'+esc(e.map)+'">Location Map '+MAP+'</a>':'')+calBtn(e);
-    var ck=window.EVCNT&&window.EVCNT[cls.slice(3)],af=ck?(ur?{"1":"1 فرد","2":"2 افراد",f:"بمع اہلِ خانہ"}[ck]:{"1":"1 fard","2":"2 afraad",f:"With family"}[ck]):"";
+    var ck=window.EVCNT&&window.EVCNT[cls.slice(3)],af=ck?cntT(ck,ur):"";
     af=af?'<p class="ev-af'+(ur?' u':'')+'">'+af+'</p>':'';
     return '<div class="evc rv '+cls+'"><h3>'+esc(e.title)+'</h3><span class="ev-l"></span>'+af+cols+(e.note?'<p class="ev-n">'+esc(e.note)+'</p>':'')+where+(btns?'<div class="ev-bs">'+btns+'</div>':'')+'</div>';
   }
