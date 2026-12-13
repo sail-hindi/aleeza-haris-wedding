@@ -2,15 +2,11 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wedding Invitation — Dawat-e-Shaadi</title>
-<meta name="description" content="Mrs. Nadeem Ahmad &amp; Ahl-e-Khana ki taraf se dili dawat — Rasm-e-Hina: Friday, 25 December · Barat: Saturday, 26 December">
-<link rel="image_src" href="https://sail-hindi.github.io/aleeza-haris-wedding/preview.jpg?v=20261213c">
 <meta property="og:title" content="Wedding Invitation — Dawat-e-Shaadi">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sail-hindi.github.io/aleeza-haris-wedding/">
-<meta property="og:image" content="https://sail-hindi.github.io/aleeza-haris-wedding/preview.jpg?v=20261213c">
-<meta property="og:image:secure_url" content="https://sail-hindi.github.io/aleeza-haris-wedding/preview.jpg?v=20261213c">
+<meta property="og:image" content="https://sail-hindi.github.io/aleeza-haris-wedding/preview-v3.jpg">
+<meta property="og:image:secure_url" content="https://sail-hindi.github.io/aleeza-haris-wedding/preview-v3.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -19,7 +15,11 @@
 <meta property="og:site_name" content="Dawat-e-Shaadi">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Wedding Invitation — Dawat-e-Shaadi">
-<meta name="twitter:image" content="https://sail-hindi.github.io/aleeza-haris-wedding/preview.jpg?v=20261213c">
+<meta name="twitter:image" content="https://sail-hindi.github.io/aleeza-haris-wedding/preview-v3.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wedding Invitation — Dawat-e-Shaadi</title>
+<meta name="description" content="Mrs. Nadeem Ahmad &amp; Ahl-e-Khana ki taraf se dili dawat — Rasm-e-Hina: Friday, 25 December · Barat: Saturday, 26 December">
+<link rel="image_src" href="https://sail-hindi.github.io/aleeza-haris-wedding/preview-v3.jpg">
 <meta name="theme-color" content="#2a0a14">
 <script>document.documentElement.className='dark sig1'+(/[?&]shot=1/.test(location.search)?' shot':'');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -700,6 +700,18 @@ html.dark .cd b{font-size:27px}
 .dg2{font-size:25px}
 .dg2 span{font-size:16px}
 #scrollHint{font-size:11.5px}
+/* phone button thoda chhota */
+#fab{width:46px;height:46px}
+#fab svg{width:20px;height:20px}
+/* afraad / ahl-e-khana numaya: sunehri pill, gehra maroon likhai */
+.evd-rows .afr i{background:linear-gradient(135deg,#f6e3a6,#c99a48);border-color:#f6e3a6}
+.evd-rows .afr i svg{stroke:#3a0d1b}
+.evd-rows b.afp{display:inline-block;padding:2px 14px 3px;border-radius:20px;color:#3a0d1b;
+  background:linear-gradient(100deg,#c79a48,#f5e1a4 50%,#d1a654);box-shadow:0 4px 12px -4px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.6)}
+.evd-rows b.afp .u{color:#3a0d1b;font-weight:600}
+.evd-rows .afr small{margin-top:5px}
+/* mehmaan ki line mein "aap aur ahl-e-khana / hamrah" halka gulabi */
+.guestline .gla{color:#ffb8c8}
 </style>
 </head>
 <body>
@@ -1033,16 +1045,16 @@ window.EVCNT=null;window.EVSEL='mb';
   var NM=window.NAMES||{},en=NM[m[2].toLowerCase()]||null;
   if(en&&en.u&&!uq)uq=en.u;
   uq=uq.replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/ه/g,'ہ').replace(/ة/g,'ۃ');
-  var slug=w.join('-'),ur=uq||UR[slug],full,line;
+  var slug=w.join('-'),ur=uq||UR[slug],full,tail;
   if(ur){
     full=(fem?'محترمہ ':'جناب ')+ur+(fem?' صاحبہ':(/ و /.test(ur)?' صاحبان':' صاحب'));
-    line=full+'، '+(c==='f'?'آپ اور آپ کے اہلِ خانہ کا انتظار رہے گا':(c!=='1'&&c!=='x'?'آپ اور آپ کے ہمراہ کا انتظار رہے گا':'آپ کا انتظار رہے گا'));
+    tail=(c==='f'?'آپ اور آپ کے اہلِ خانہ کا انتظار رہے گا':(c!=='1'&&c!=='x'?'آپ اور آپ کے ہمراہ کا انتظار رہے گا':'آپ کا انتظار رہے گا'));
   }else{
     var nm=(en&&en.r)||w.map(function(x){return x.charAt(0).toUpperCase()+x.slice(1)}).join(' ');
     full=(fem?'Mohtarma ':'Janab ')+nm+(fem?' sahiba':(/ & | and /i.test(nm)?' sahiban':' sahab'));
-    line=full+', '+(c==='f'?'aap aur ahl-e-khana ka intezar rahega':(c!=='1'&&c!=='x'?'aap aur aap ke hamrah ka intezar rahega':'aap ka intezar rahega'));
+    tail=(c==='f'?'aap aur ahl-e-khana ka intezar rahega':(c!=='1'&&c!=='x'?'aap aur aap ke hamrah ka intezar rahega':'aap ka intezar rahega'));
   }
-  guest={ur:!!ur,full:full,line:line};
+  guest={ur:!!ur,full:full,tail:tail,sep:ur?'، ':', ',hl:c!=='1'&&c!=='x'};
 })();
 
 /* ---------- darwaze ka tag: sirf mehmaan ka naam ---------- */
@@ -1101,7 +1113,7 @@ $('evs').innerHTML=shown.map(function(k,i){
     '<div class="evd-rows">'+
       '<div class="r"><i>'+CLK+'</i><div><b>'+esc(t||'Waqt jald bataya jayega')+'</b>'+(ts?'<small>'+esc(ts)+'</small>':'')+'</div></div>'+
       '<div class="r"><i>'+PIN+'</i><div><b>'+esc(e.venue||'Jagah jald batayi jayegi')+'</b>'+(e.address?'<small>'+esc(e.address)+'</small>':'')+'</div></div>'+
-      (af?'<div class="r"><i>'+PPL+'</i><div><b>'+(gur?'<span class="u">'+af+'</span>':esc(af))+'</b><small>Aap ke liye</small></div></div>':'')+
+      (af?'<div class="r afr"><i>'+PPL+'</i><div><b class="afp">'+(gur?'<span class="u">'+af+'</span>':esc(af))+'</b><small>Aap ke liye</small></div></div>':'')+
       (e.note?'<div class="r"><i>'+BELL+'</i><div><b>'+esc(e.note)+'</b></div></div>':'')+
     '</div>'+
     (e.venue||e.map?'<div class="evd-map"><iframe title="'+esc(inf[1])+' location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q='+encodeURIComponent(mapQ(e))+'&amp;z=15&amp;output=embed"></iframe></div>':'')+
@@ -1109,7 +1121,7 @@ $('evs').innerHTML=shown.map(function(k,i){
   '</article>'}).join('');
 
 /* ---------- mehmaan ke liye line ---------- */
-if(guest){var gl=$('guestline');if(guest.ur)gl.classList.add('ur');gl.textContent=guest.line;gl.hidden=false}
+if(guest){var gl=$('guestline');if(guest.ur)gl.classList.add('ur');gl.textContent=guest.full+guest.sep;var gs=document.createElement('span');gs.innerHTML=esc(guest.tail).replace("ahl-e-khana","<span style=\"white-space:nowrap\">ahl-e-khana</span>");if(guest.hl)gs.className='gla';gl.appendChild(gs);gl.hidden=false}
 
 /* ---------- countdown: agli taqreeb ---------- */
 var nx=shown.filter(function(k){return INFO[k][0].start}).map(function(k){return[INFO[k][1],new Date(INFO[k][0].start).getTime()]}).sort(function(a,b){return a[1]-b[1]});
