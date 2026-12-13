@@ -136,6 +136,10 @@ window.NAMES={
   "u": "محمد ذیشان علی",
   "r": "Muhammad Zeeshan Ali"
  },
+ "muhammad-zeeshan-ali-2": {
+  "u": "محمد ذیشان علی",
+  "r": "Muhammad Zeeshan Ali"
+ },
  "sajjad-ali": {
   "u": "سجاد علی",
   "r": "Sajjad Ali"
