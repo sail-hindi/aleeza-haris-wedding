@@ -44,6 +44,10 @@ window.NAMES={
   "u": "میاں بشارت",
   "r": "Mian Basharat"
  },
+ "mohtarma-shahida-ejaz": {
+  "u": "شاہدہ اعجاز",
+  "r": "Shahida Ejaz"
+ },
  "muhammad-umar-ameen": {
   "u": "محمد عمر امین",
   "r": "Muhammad Umar Ameen"
