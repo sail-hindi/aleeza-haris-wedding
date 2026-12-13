@@ -1,5 +1,6 @@
 /* ============================================================
-   Mehndi aur Barat ki maloomat. Yahan tabdeeli kar ke sirf yeh file
+   Mehndi aur Barat ki maloomat. Walima "show": false = card par Walima nahi dikhta (true karein to wapas).
+   Yahan tabdeeli kar ke sirf yeh file
    GitHub par upload karein: sab mehmaanon ke card khud update ho jayenge.
    - date  : jaise "24 December 2026"   (khali chhorein to "jald bataya jayega")
    - start : countdown ke liye, jaise "2026-12-24T18:00:00+05:00"
@@ -32,6 +33,7 @@ window.EVENT={
  },
  "walima": {
   "title": "Walima",
+  "show": false,
   "day": "Sunday",
   "date": "27 December 2026",
   "time": "6:00 PM – 10:00 PM",

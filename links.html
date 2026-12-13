@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <script>document.write('<script src="names.js?v='+Date.now()+'"><\/script>')</script>
+<script>document.write('<script src="event.js?v='+Date.now()+'"><\/script>')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400..700&display=swap">
@@ -37,6 +38,10 @@ textarea{min-height:150px;resize:vertical}
 .chk{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:15px;color:var(--mut)}
 .chk label{display:flex;align-items:center;gap:6px;margin:0;color:var(--mut);cursor:pointer}
 .chk input{width:20px;height:20px;accent-color:#c9a24a}
+.per-r{display:flex;align-items:center;gap:10px;margin-top:10px}
+.per-r b{min-width:74px;color:var(--gold);font-size:15px}
+.per-r .seg{flex:1}
+.per-r .seg button{padding:8px 10px;font-size:14px}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .b{padding:11px 18px;border-radius:30px;border:1.5px solid var(--line);background:transparent;color:var(--gold);font:inherit;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
 .b.p{background:linear-gradient(100deg,#c9a24a,#f0d58a,#c9a24a);color:#3a0f1d;font-weight:bold}
@@ -86,7 +91,9 @@ details summary{cursor:pointer;color:var(--gold)}
 
     <label>5. Kis taqreeb par bulana hai?</label>
     <div class="seg big" id="ev"><button data-v="b">Sirf Barat</button><button data-v="mb">Mehndi + Barat</button><button data-v="mbw">Mehndi + Barat + Walima</button></div>
-    <div class="chk"><span>Ya khud chunein:</span><label><input type="checkbox" id="em"> Mehndi</label><label><input type="checkbox" id="eb"> Barat</label><label><input type="checkbox" id="ew"> Walima</label></div>
+    <div class="chk"><span>Ya khud chunein:</span><label><input type="checkbox" id="em"> Mehndi</label><label><input type="checkbox" id="eb"> Barat</label><label id="ewl"><input type="checkbox" id="ew"> Walima</label></div>
+    <div class="chk"><label><input type="checkbox" id="sep"> Har taqreeb ke liye alag afraad</label></div>
+    <div id="per" hidden></div>
 
     <label>6. WhatsApp number <small>— ikhtiyari</small></label><input id="ph" inputmode="tel" placeholder="0300 1234567">
 
@@ -106,15 +113,16 @@ details summary{cursor:pointer;color:var(--gold)}
   <!-- LIST -->
   <div class="box" id="p2" hidden>
     <label>Har line mein aik mehmaan likhein <small>— comma ( , ) se alag karein</small></label>
-    <textarea id="bl" placeholder="Ali Raza, علی رضا, f, mbw, 03001234567
+    <textarea id="bl" placeholder="Ali Raza, علی رضا, f, mb, 03001234567
 Mohtarma Ayesha Khan, عائشہ خان, 2, mb
 Usman Tariq, عثمان طارق, b
-Bilal Ahmad, بلال احمد, 1, w"></textarea>
+Bilal Ahmad, بلال احمد, mf b2"></textarea>
     <details class="hint" style="margin-top:8px" open><summary>Line kaise likhein?</summary>
       <p class="hint">• <b>English naam</b> — zaroori (khatoon ho to shuru mein <code>Mohtarma</code> likhein)<br>
       • <b>Urdu naam</b> — card par yehi aayega<br>
       • <b>Afraad</b> — <code>1</code> = 1 fard, <code>2</code> = 2 afraad, <code>f</code> = with family (na likhein to <code>1</code>)<br>
-      • <b>Taqreeb</b> — <code>b</code> = sirf Barat, <code>mb</code> = Mehndi + Barat, <code>mbw</code> = Mehndi + Barat + Walima, <code>w</code> = sirf Walima (na likhein to <code>b</code>)<br>
+      • <b>Taqreeb</b> — <code>b</code> = sirf Barat, <code>mb</code> = Mehndi + Barat, <code>mbw</code> = Mehndi + Barat + Walima (abhi Walima band hai) (na likhein to <code>b</code>)<br>
+      • <b>Har taqreeb ke alag afraad</b> — taqreeb ke harf ke saath afraad: <code>mf b2</code> = Mehndi with family, Barat 2 afraad (ya <code>Mehndi f, Barat 2</code>)<br>
       • <b>WhatsApp number</b> — ikhtiyari</p>
     </details>
     <div class="btns"><button class="b p" id="gen">Links banayein</button></div>
@@ -173,7 +181,11 @@ function cleanU(u){return fixU(u||"").trim().replace(/\s+/g," ").replace(/^(جن
 function slug(n){return n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
 function phone(p){p=(p||"").replace(/\D/g,"");if(!p)return "";if(/^00/.test(p))p=p.slice(2);if(/^0/.test(p))p="92"+p.slice(1);else if(/^3\d{9}$/.test(p))p="92"+p;return p}
 function title(n){return n.split(" ").map(function(x){return x.charAt(0).toUpperCase()+x.slice(1).toLowerCase()}).join(" ")}
-function evNorm(s){s=(s||"").toLowerCase();var o="";if(/m/.test(s))o+="m";if(/b/.test(s))o+="b";if(/w/.test(s))o+="w";return o}
+/* Walima event.js mein "show": false ho to links mein Walima nahi jata */
+var WOFF=!!(window.EVENT&&window.EVENT.walima&&window.EVENT.walima.show===false);
+function evNorm(s){s=(s||"").toLowerCase();var o="";if(/m/.test(s))o+="m";if(/b/.test(s))o+="b";if(/w/.test(s)&&!WOFF)o+="w";return o}
+/* afraad ka text: sab barabar ho to "2 afraad", warna har taqreeb ka alag */
+function cntTxt(r,urdu){var L=urdu?CU:CR;if(!r.cc)return L[r.c];return r.e.split("").map(function(x){return (urdu?EVU:EVR)[x]+": "+L[r.cc[x]]}).join(urdu?"، ":", ")}
 var NAMES=window.NAMES||{};
 /* Urdu naam link mein nahi jata: website ki names.js mein khud save hota hai */
 var PEND={};try{PEND=JSON.parse(get("bc_pend")||"{}")||{}}catch(e){PEND={}}
@@ -186,13 +198,17 @@ function make(o){
   if(!o.u){if(DB[base0]&&DB[base0].u)o.u=DB[base0].u}          /* pehle se mojood naam */
   else{while(DB[key]&&DB[key].u!==o.u)key=base0+"-"+(i++);       /* aik hi English naam, alag Urdu */
     if(!DB[key])ent={u:o.u,r:title(o.n)}}
-  var e=evNorm(o.e)||"b",code=e+o.c+"-"+key;
+  var e=evNorm(o.e)||"b",cc=null;
+  /* o.cc = har taqreeb ke alag afraad {m:"f",b:"2"}; sab barabar hon to purana chhota code */
+  if(o.cc){cc={};var vs=[];e.split("").forEach(function(x){cc[x]=o.cc[x]||o.c;if(vs.indexOf(cc[x])<0)vs.push(cc[x])});if(vs.length<2){o.c=vs[0]||o.c;cc=null}}
+  var code=(cc?e.split("").map(function(x){return x+cc[x]}).join(""):e+o.c)+"-"+key;
   var link=base()+"?"+code;
   var tag=o.u?((o.f?"محترمہ ":"جناب ")+o.u+(o.f?" صاحبہ":" صاحب")):((o.f?"Mohtarma ":"Janab ")+title(o.n)+(o.f?" Sahiba":" Sahab"));
   var greet=(o.f?"Mohtarma ":"")+title(o.n)+(o.f?" Sahiba":" Sb");
   var txt=$("msg").value.replace(/\{naam\}/g,greet).replace(/\{taqreeb\}/g,evName(e)+" ki taqreeb").replace(/\{link\}/g,link);
-  return {key:key,ent:ent,n:title(o.n),u:o.u,f:o.f,c:o.c,e:e,p:o.p||"",link:link,txt:txt,tag:tag,
-    sub:o.u?CU[o.c]:CR[o.c],evl:o.u?evUrdu(e):evName(e),
+  var r0={c:cc?"x":o.c,cc:cc,e:e};
+  return {key:key,ent:ent,n:title(o.n),u:o.u,f:o.f,c:r0.c,cc:cc,e:e,p:o.p||"",link:link,txt:txt,tag:tag,
+    sub:cntTxt(r0,!!o.u),evl:o.u?evUrdu(e):evName(e),
     wa:"https://wa.me/"+(o.p||"")+"?text="+encodeURIComponent(txt)}
 }
 
@@ -238,7 +254,7 @@ $("svb").onclick=function(){tries=0;sync()};
 
 /* history */
 var H=[];try{H=JSON.parse(get("bc_hist")||"[]")||[]}catch(e){H=[]}
-function save(r){if(!r)return;H=H.filter(function(x){return x.link!==r.link});H.unshift({n:r.n,u:r.u,c:r.c,e:r.e,p:r.p,link:r.link,txt:r.txt,wa:r.wa,tag:r.tag,sub:r.sub,evl:r.evl});put("bc_hist",JSON.stringify(H));drawH()}
+function save(r){if(!r)return;H=H.filter(function(x){return x.link!==r.link});H.unshift({n:r.n,u:r.u,c:r.c,e:r.e,p:r.p,link:r.link,txt:r.txt,wa:r.wa,tag:r.tag,sub:r.sub,evl:r.evl,cc:r.cc||null});put("bc_hist",JSON.stringify(H));drawH()}
 function row(r,cells){
   var tr=document.createElement("tr");
   cells.forEach(function(c){var td=document.createElement("td");if(c.cls)td.className=c.cls;if(c.text!=null)td.textContent=c.text;if(c.el)td.appendChild(c.el);tr.appendChild(td)});
@@ -260,14 +276,27 @@ $("hx").onclick=function(){if(confirm("Kya poori list saaf karni hai? (Links phi
 $("csv").onclick=function(){
   var q=function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'};
   var out="﻿"+["#","Naam","Urdu naam","Afraad","Taqreeb","WhatsApp","Link"].map(q).join(",")+"\n";
-  H.slice().reverse().forEach(function(r,i){out+=[i+1,r.n,r.u,CR[r.c],evName(r.e),r.p,r.link].map(q).join(",")+"\n"});
+  H.slice().reverse().forEach(function(r,i){out+=[i+1,r.n,r.u,cntTxt(r,false),evName(r.e),r.p,r.link].map(q).join(",")+"\n"});
   var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([out],{type:"text/csv;charset=utf-8"}));a.download="invitation-links.csv";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)};
 
 /* single guest form */
 function seg(id){var el=$(id);[].forEach.call(el.querySelectorAll("button"),function(b){b.onclick=function(){setSeg(id,b.getAttribute("data-v"));if(id==="ev")syncChk();upd()}})}
 function setSeg(id,v){[].forEach.call($(id).querySelectorAll("button"),function(b){b.classList.toggle("on",b.getAttribute("data-v")===v)})}
 function segVal(id){var b=$(id).querySelector("button.on");return b?b.getAttribute("data-v"):""}
-var EV=get("bc_ev2")||"b";
+var EV=evNorm(get("bc_ev2")||"b")||"b";
+if(WOFF){var bw=$("ev").querySelector('[data-v="mbw"]');if(bw)bw.style.display="none";$("ewl").style.display="none"}
+/* har taqreeb ke alag afraad */
+var PER={};
+function perMap(){if(!$("sep").checked)return null;var o={};EV.split("").forEach(function(x){o[x]=PER[x]||segVal("c")||"1"});return o}
+function drawPer(){
+  var p=$("per");p.innerHTML="";p.hidden=!$("sep").checked;if(p.hidden)return;
+  EV.split("").forEach(function(x){
+    var r=document.createElement("div");r.className="per-r";
+    r.innerHTML='<b>'+EVR[x]+'</b><div class="seg">'+["1","2","f"].map(function(v){return '<button data-v="'+v+'">'+CR[v]+'</button>'}).join("")+'</div>';
+    var cv=PER[x]||segVal("c")||"1";
+    [].forEach.call(r.querySelectorAll("button"),function(b){b.classList.toggle("on",b.getAttribute("data-v")===cv);b.onclick=function(){PER[x]=b.getAttribute("data-v");upd()}});
+    p.appendChild(r)})}
+$("sep").onchange=function(){PER={};upd()};
 function syncChk(){EV=segVal("ev")||EV;$("em").checked=EV.indexOf("m")>-1;$("eb").checked=EV.indexOf("b")>-1;$("ew").checked=EV.indexOf("w")>-1;put("bc_ev2",EV)}
 function fromChk(){EV=($("em").checked?"m":"")+($("eb").checked?"b":"")+($("ew").checked?"w":"");setSeg("ev",EV);put("bc_ev2",EV);upd()}
 ["em","eb","ew"].forEach(function(i){$(i).onchange=fromChk});
@@ -275,12 +304,13 @@ seg("g");seg("c");seg("ev");setSeg("ev",EV);syncChk();
 
 var cur=null;
 function upd(){
+  drawPer();
   var cn=clean($("n").value);if(cn.f)setSeg("g","f");
   var f=segVal("g")==="f";
   $("e1").textContent="";cur=null;
   if(!cn.n){$("o1").hidden=true;return}
   if(!EV){$("o1").hidden=true;$("e1").textContent="Kam az kam aik taqreeb chunein.";return}
-  var r=make({n:cn.n,u:cleanU($("u").value),f:f,c:segVal("c")||"1",p:phone($("ph").value),e:EV});
+  var r=make({n:cn.n,u:cleanU($("u").value),f:f,c:segVal("c")||"1",cc:perMap(),p:phone($("ph").value),e:EV});
   if(!r){$("o1").hidden=true;$("e1").textContent="English naam mein kam az kam aik harf (a–z) likhein.";return}
   cur=r;
   $("lk").textContent=r.link;$("wa").href=r.wa;$("op").href=r.link;
@@ -295,7 +325,7 @@ $("n").addEventListener("change",function(){var cn=clean(this.value),k=((segVal(
 $("cp").onclick=function(){if(cur){commit(cur);save(cur);copy(cur.txt)}};
 $("wa").addEventListener("click",function(){commit(cur);save(cur)});
 $("op").addEventListener("click",function(){commit(cur);save(cur)});
-$("clr").onclick=function(){$("n").value="";$("u").value="";$("ph").value="";setSeg("g","m");setSeg("c","1");upd();$("n").focus()};
+$("clr").onclick=function(){$("n").value="";$("u").value="";$("ph").value="";setSeg("g","m");setSeg("c","1");PER={};upd();$("n").focus()};
 
 /* tabs */
 $("t1").onclick=function(){$("t1").classList.add("on");$("t2").classList.remove("on");$("p1").hidden=false;$("p2").hidden=true;upd()};
@@ -308,9 +338,13 @@ $("gen").onclick=function(){
   $("e2").textContent="";var rows=[],bad=[];
   $("bl").value.split(/\r?\n/).forEach(function(line,i){
     if(!line.trim())return;
-    var parts=line.split(/[,\t;،]/).map(function(x){return x.trim()}).filter(Boolean),o={n:"",u:"",c:"1",p:"",f:false,e:"b"};
+    var parts=line.split(/[,\t;،]/).map(function(x){return x.trim()}).filter(Boolean),o={n:"",u:"",c:"1",p:"",f:false,e:"b"},cc={},hasCc=false;
+    var EVW={m:"m",mehndi:"m",mehendi:"m",b:"b",barat:"b",baraat:"b",w:"w",walima:"w",valima:"w"},CW={"1":"1","2":"2",f:"f",family:"f"};
     parts.forEach(function(x){
-      var q=x.toLowerCase();
+      var q=x.toLowerCase(),pm;
+      /* har taqreeb ke alag afraad: "mf b2", "mfb2", "mehndi f", "barat 2", "mehndi family" */
+      if(/^(?:[mbw]+[12f]\s*)+$/.test(q)&&/[mbw][12f]/.test(q)&&!/^[mbw]{1,3}$/.test(q)){var t,re=/([mbw]+)([12f])/g;while((t=re.exec(q.replace(/\s+/g,"")))){t[1].split("").forEach(function(k){cc[k]=t[2]})}hasCc=true;return}
+      if((pm=/^(mehndi|mehendi|barat|baraat|walima|valima)[\s:=-]*(1|2|f|family)$/.exec(q))){cc[EVW[pm[1]]]=CW[pm[2]];hasCc=true;return}
       if(/[؀-ۿ]/.test(x)){o.u=cleanU(x)}
       else if(/^[mbw]{1,3}$/.test(q)){o.e=evNorm(q)}
       else if(/^(mehndi|mehendi|barat|baraat|walima|valima|sab|teeno|all)(\s*\+\s*(mehndi|barat|walima))*$/.test(q)){o.e=/sab|teeno|all/.test(q)?"mbw":evNorm(q.replace(/mehndi|mehendi/g,"m").replace(/barat|baraat/g,"b").replace(/walima|valima/g,"w"))}
@@ -318,6 +352,7 @@ $("gen").onclick=function(){
       else if(/^[+\d][\d\s-]{8,}$/.test(x)){o.p=phone(x)}
       else if(!o.n){var cn=clean(x);o.n=cn.n;o.f=cn.f}
     });
+    if(hasCc){o.e=evNorm(Object.keys(cc).join(""))||o.e;o.cc=cc;var c0=cc[o.e.charAt(0)];if(c0)o.c=c0}
     var r=o.n?make(o):null;
     if(r){commit(r);save(r);rows.push(r)}else bad.push(i+1)
   });

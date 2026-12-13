@@ -15,8 +15,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:description" content="Mrs. Nadeem Ahmad &amp; Ahl-e-Khana ki taraf se dili dawat — Rasm-e-Hina: Friday, 25 December · Barat: Saturday, 26 December · Walima: Sunday, 27 December 2026">
-<meta name="description" content="Mrs. Nadeem Ahmad &amp; Ahl-e-Khana ki taraf se dili dawat — Rasm-e-Hina: Friday, 25 December · Barat: Saturday, 26 December · Walima: Sunday, 27 December 2026">
+<meta property="og:description" content="Mrs. Nadeem Ahmad &amp; Ahl-e-Khana ki taraf se dili dawat — Rasm-e-Hina: Friday, 25 December · Barat: Saturday, 26 December">
+<meta name="description" content="Mrs. Nadeem Ahmad &amp; Ahl-e-Khana ki taraf se dili dawat — Rasm-e-Hina: Friday, 25 December · Barat: Saturday, 26 December">
 <meta property="og:site_name" content="Dawat-e-Shaadi">
 <meta property="og:image:secure_url" content="https://sail-hindi.github.io/aleeza-haris-wedding/preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -129,6 +129,9 @@ background:linear-gradient(160deg,#5a1c34,#401524);border:1.5px solid #d4af37;bo
 #gin{display:none;font-size:23px;line-height:1.3;margin-top:8px;color:var(--wine2)}
 
 @font-face{font-display:swap;font-family:"Pinyon Script";font-weight:400;font-style:normal;src:url(assets/f1.woff2) format("woff2")}@font-face{font-display:swap;font-family:"Amiri";font-weight:400;font-style:normal;src:url(assets/f2.woff2) format("woff2")}@font-face{font-display:swap;font-family:"Amiri";font-weight:700;font-style:normal;src:url(assets/f3.woff2) format("woff2")}@font-face{font-display:swap;font-family:"Cormorant Garamond";font-weight:400;font-style:normal;src:url(assets/f4.woff2) format("woff2")}@font-face{font-display:swap;font-family:"Cormorant Garamond";font-weight:400;font-style:italic;src:url(assets/f5.woff2) format("woff2")}@font-face{font-display:swap;font-family:"Cormorant Garamond";font-weight:500;font-style:normal;src:url(assets/f6.woff2) format("woff2")}@font-face{font-display:swap;font-family:"Cormorant Garamond";font-weight:500;font-style:italic;src:url(assets/f7.woff2) format("woff2")}@font-face{font-display:swap;font-family:"Cormorant Garamond";font-weight:600;font-style:normal;src:url(assets/f8.woff2) format("woff2")}
+/* har taqreeb ke afraad */
+.ev-af{display:table;margin:10px auto 4px;padding:3px 16px;border:1px solid var(--gold);border-radius:30px;font-size:16px;letter-spacing:.06em;color:var(--gold2);background:rgba(201,162,74,.10)}
+.ev-af.u{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Urdu Typesetting",serif;letter-spacing:0;font-size:17px;line-height:2;padding:0 16px 2px;direction:rtl}
 /* dark inner theme */
 :root[data-t="5"]{--wine:#3b1222;--wine2:#eccf7e;--gold:#cfa94f;--gold2:#e6c26a;--cream:#fffaf0;--paper:#4b1a2c;--ink:#f6e9d6;--tA:#45182c;--tB:#4e1c32;--gA:#6e2440;--gB:#5a1c32;--b2:#c2607a;color-scheme:dark}
 [data-t="5"] .arch{background:#4a1a2e99;box-shadow:inset 0 0 0 8px #3b1222,inset 0 0 0 10px #c9a24a88,0 10px 50px #0009}
@@ -588,9 +591,19 @@ var UR={"akhlaq": "اخلاق"};
   var h=window.GUEST||(location.hash||"").replace("#","")||(location.search||"").replace(/^\?/,"").split("&")[0],uq="";
   try{h=decodeURIComponent(h)}catch(e){}
   var k=h.indexOf("~");if(k>-1){uq=h.slice(k+1).replace(/[-_+]+/g," ").replace(/\s+/g," ").trim();h=h.slice(0,k)}
-  var m=/^([mbw]{1,3})?([12f])-([a-z0-9-]+)$/i.exec(h);
-  window.EVSEL=m?((m[1]||"b").toLowerCase()):"mb";
-  if(m)m=[m[0],m[2],m[3]];
+  /* code: har taqreeb ke harf ke baad us ke afraad, jaise mfb2 = Mehndi family, Barat 2.
+     Jis harf ke baad number na ho woh agla number leta hai (purana mb2 = dono 2). */
+  var m=null,cd=/^([mbw12f]+)-([a-z0-9-]+)$/i.exec(h);
+  window.EVCNT=null;window.EVSEL="mb";
+  if(cd&&/^(?:[mbw]*[12f])+$/i.test(cd[1])){
+    var C={},o="",t,re=/([mbw]*)([12f])/gi;
+    while((t=re.exec(cd[1]))){var ev=(t[1]||"b").toLowerCase();for(var j=0;j<ev.length;j++){if(!C[ev[j]]){C[ev[j]]=t[2].toLowerCase();o+=ev[j]}}}
+    window.EVCNT=C;window.EVSEL=o;
+    var wOff=!!(window.EVENT&&window.EVENT.walima&&window.EVENT.walima.show===false),vals=[],all=[];
+    for(var q in C){if(all.indexOf(C[q])<0)all.push(C[q]);if(!(q==="w"&&wOff)&&vals.indexOf(C[q])<0)vals.push(C[q])}
+    if(!vals.length)vals=all;
+    m=[cd[0],vals.length===1?vals[0]:"x",cd[2]];
+  }
   if(!window.GUEST)window.addEventListener("hashchange",function(){location.reload()});
   if(!m)return;
   var c=m[1].toLowerCase(),w=m[2].toLowerCase().split("-").filter(Boolean),fem=false;
@@ -615,6 +628,8 @@ var UR={"akhlaq": "اخلاق"};
     line=full+(c==="f"?",\naap aur ahl-e-khana ka intezar rahega":(c==="2"?",\naap aur aap ke hamrah ka intezar rahega":",\naap ka intezar rahega"));
     n.style.fontSize=full.length>30?"17px":(full.length>22?"19px":"22px");
   }
+  /* har taqreeb ke alag afraad: lifafe par nahi, andar har taqreeb ke saath */
+  if(c==="x"){sub="";line=full+(ur?"،\nآپ کا انتظار رہے گا":",\naap ka intezar rahega")}
   n.textContent=full;s.textContent=sub;tg.style.display="block";
   g.textContent=line;g.style.display="block";
 })();
@@ -624,7 +639,7 @@ var UR={"akhlaq": "اخلاق"};
   var D=window.EVENT_DEFAULT||{},E=window.EVENT||{};
   function pick(k){var a=D[k]||{},b=E[k]||{},o={};for(var x in a)o[x]=a[x];for(var y in b)o[y]=b[y];return o}
   var MH=pick("mehndi"),BR=pick("barat"),WL=pick("walima"),CT=(E.contacts&&E.contacts.length?E.contacts:D.contacts)||[];
-  var sel=window.EVSEL||"mb",showM=sel.indexOf("m")>-1,showB=sel.indexOf("b")>-1,showW=sel.indexOf("w")>-1;
+  var sel=window.EVSEL||"mb",showM=sel.indexOf("m")>-1,showB=sel.indexOf("b")>-1,showW=sel.indexOf("w")>-1&&WL.show!==false;
   var ur=document.getElementById("tg").classList.contains("ur");
   if(!showM&&!showB&&!showW)showB=true;
   var NR=[],NU=[],NT=[];
@@ -651,7 +666,9 @@ var UR={"akhlaq": "اخلاق"};
       '<div class="ev-c"><i>'+CAL+'</i>'+(e.date?'<small>'+esc(e.day||"")+'</small><b>'+esc(dShort)+'</b>':'<b>Jald</b><small>bataya jayega</small>')+'</div></div>';
     var where=e.venue?'<p class="ev-v"><em>Venue:</em> '+esc(e.venue)+(e.address?'<span>'+esc(e.address)+'</span>':'')+'</p>':'<p class="ev-v"><em>Venue:</em> jald bataya jayega</p>';
     var btns=(e.map?'<a class="ev-b ev-map" target="_blank" rel="noopener" href="'+esc(e.map)+'">Location Map '+MAP+'</a>':'')+calBtn(e);
-    return '<div class="evc rv '+cls+'"><h3>'+esc(e.title)+'</h3><span class="ev-l"></span>'+cols+(e.note?'<p class="ev-n">'+esc(e.note)+'</p>':'')+where+(btns?'<div class="ev-bs">'+btns+'</div>':'')+'</div>';
+    var ck=window.EVCNT&&window.EVCNT[cls.slice(3)],af=ck?(ur?{"1":"1 فرد","2":"2 افراد",f:"بمع اہلِ خانہ"}[ck]:{"1":"1 fard","2":"2 afraad",f:"With family"}[ck]):"";
+    af=af?'<p class="ev-af'+(ur?' u':'')+'">'+af+'</p>':'';
+    return '<div class="evc rv '+cls+'"><h3>'+esc(e.title)+'</h3><span class="ev-l"></span>'+af+cols+(e.note?'<p class="ev-n">'+esc(e.note)+'</p>':'')+where+(btns?'<div class="ev-bs">'+btns+'</div>':'')+'</div>';
   }
   function gcd(t){return new Date(t).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"")}
   function calBtn(e){
