@@ -35,9 +35,9 @@ window.EVENT={
   "day": "Sunday",
   "date": "27 December 2026",
   "time": "6:00 PM – 10:00 PM",
-  "venue": "",
-  "address": "",
-  "map": "",
+  "venue": "Al Quresh Banquet",
+  "address": "Millat Rd, Millat Town, Faisalabad",
+  "map": "https://www.google.com/maps/search/?api=1&query=31.4917003,73.1067401",
   "start": "2026-12-27T18:00:00+05:00",
   "end": "2026-12-27T22:00:00+05:00"
  },
