@@ -658,7 +658,7 @@ html.shot .sig{display:none}
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;color:#3e2d10;
   background:radial-gradient(circle at 35% 30%,#fff1c4,#e0b75a 50%,#a97a2a);box-shadow:0 0 0 2px #3a0d1b,0 0 0 3.5px #d9b25e,0 10px 22px rgba(0,0,0,.55);
   opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .5s,transform .5s;-webkit-tap-highlight-color:transparent}
-#fab svg{width:22px;height:22px;animation:ring 2.6s ease-in-out infinite}
+#fab svg{width:26px;height:26px;animation:ring 2.6s ease-in-out infinite}
 #fab span{font-family:var(--head);font-size:9.5px;font-weight:700;letter-spacing:.08em;line-height:1}
 #fab::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1.5px solid rgba(246,214,140,.8);animation:pulse 2.4s ease-out infinite}
 body.opened #fab{opacity:1;transform:none;pointer-events:auto}
@@ -667,6 +667,39 @@ body.opened #fab.hide{opacity:0;transform:scale(.6);pointer-events:none}
 @media (prefers-reduced-motion:reduce){#fab svg,#fab::after{animation:none}}
 /* neeche Designed by Sail ke liye jagah: darwaza thoda upar */
 .stage{top:calc(50% - 32px);width:min(var(--col),calc((100vh - 64px) * 9 / 16));width:min(var(--col),calc((100dvh - 64px) * 9 / 16))}
+/* andar ka font thoda chhota (~10%), malik ki farmaish 13 Dec */
+.bism2{font-size:24px}
+.dur2{font-size:20px}
+.tr2{font-size:14px}
+.from{font-size:14.5px}
+.couple .cn1{font-size:clamp(44px,13.5vw,58px)}
+.couple .cn2{font-size:clamp(25px,7.8vw,34px)}
+.couple .cw{font-size:18px}
+.guestline,.guestline.ur{font-size:16px}
+.cap2{font-size:11px}
+.h2{font-size:clamp(28px,8vw,37px)}
+.sub2{font-size:15.5px}
+.memt2{font-size:15.5px}
+.memd2{font-size:clamp(18px,5vw,21.5px)}
+.evd-ur{font-size:17px}
+.evd h3{font-size:35px}
+.evd-sub{font-size:10.5px}
+.evd-date .wd,.evd-date .my{font-size:11.5px}
+.evd-date .dn{font-size:52px}
+.evd-rows b{font-size:16.5px}
+.evd-rows b .u{font-size:14.5px}
+.evd-rows small{font-size:13.5px}
+.evd-btns .btn{font-size:11px}
+html.dark .cd b{font-size:27px}
+.cd span{font-size:8.5px}
+.cnm{font-size:21.5px}
+.crl{font-size:10px}
+.cph-row .num{font-size:17px}
+.mini{font-size:10.5px}
+.quote2{font-size:clamp(18px,5.2vw,22.5px)}
+.dg2{font-size:25px}
+.dg2 span{font-size:16px}
+#scrollHint{font-size:11.5px}
 </style>
 </head>
 <body>
@@ -790,7 +823,7 @@ body.opened #fab.hide{opacity:0;transform:scale(.6);pointer-events:none}
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="lights" aria-hidden="true"></div>
 <button id="scrollHint" type="button" aria-label="Neeche agle hisse par jayen">NEECHE SCROLL KAREIN<i></i></button>
-<a id="fab" href="#contact" aria-label="Rabta karein"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg><span>Rabta</span></a>
+<a id="fab" href="#contact" aria-label="Rabta karein"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg></a>
 
 <button id="music" aria-label="Music band / chalu karein">
   <svg class="on" viewBox="0 0 24 24"><path d="M9 17.5V6.2l10-2.2v11.3a2.6 2.6 0 1 1-1.6-2.4V7.1L10.6 8.6v8.9A2.6 2.6 0 1 1 9 15z"/></svg>
