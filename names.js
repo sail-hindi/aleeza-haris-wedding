@@ -133,7 +133,7 @@ window.NAMES={
   "r": "Muhammad Zameer"
  },
  "muhammad-zeeshan-ali": {
-  "u": "محمد زیشان علی",
+  "u": "محمد ذیشان علی",
   "r": "Muhammad Zeeshan Ali"
  },
  "sajjad-ali": {
