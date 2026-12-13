@@ -24,7 +24,7 @@
 <script>document.documentElement.className='dark sig1'+(/[?&]shot=1/.test(location.search)?' shot':'');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Lato:ital,wght@0,400;0,700;1,400&family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Lato:ital,wght@0,400;0,700;1,400&family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Lato:ital,wght@0,400;0,700;1,400&family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@500;600&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --ivory:#fbf6ec; --pearl:#f7f2ea; --champ:#ecdcbc; --champ2:#c4a46c;
@@ -700,6 +700,11 @@ html.dark .cd b{font-size:27px}
 .dg2{font-size:25px}
 .dg2 span{font-size:16px}
 #scrollHint{font-size:11.5px}
+/* phone par halka chale: card khulne ke baad jhoomar ki batiyan aur shuaain sakin, dulha dulhan par bhaari saaya nahi */
+html.opened .flame,html.opened .ch-glow{animation:none}
+.rays{display:none}
+.cpl3 svg{filter:none}
+.stage,.palace{will-change:transform}
 /* phone button thoda chhota */
 #fab{width:46px;height:46px}
 #fab svg{width:20px;height:20px}
@@ -1000,8 +1005,7 @@ html.dark .cd b{font-size:27px}
 </svg>
 
 <script>window.PHOTO_EMB={"akhlaq.jpg": "assets/p2.jpg"};window.EVENT_DEFAULT={"mehndi": {"title": "Rasm-e-Hina", "day": "Friday", "date": "25 December 2026", "time": "6:00 PM – 10:00 PM", "venue": "", "address": "", "map": "", "start": "2026-12-25T18:00:00+05:00", "end": "2026-12-25T22:00:00+05:00"}, "barat": {"title": "Barat", "day": "Saturday", "date": "26 December 2026", "time": "5:30 PM", "time_sub": "Evening", "note": "", "venue": "Royal Bambeeno Banquet", "address": "Main Narwala Road, Raja Colony, Faisalabad", "map": "https://maps.app.goo.gl/rYygKFC3QuR6wj8R8", "start": "2026-12-26T17:30:00+05:00", "end": "2026-12-26T22:00:00+05:00"}, "contacts": [{"name": "Mrs. Nadeem Ahmad", "role": "", "phones": ["0309-9933131", "0342-7865565"]}, {"name": "Akhlaq Ahmad", "role": "Organizer", "photo": "akhlaq.jpg", "phones": ["0321-6090500"]}]};</script>
-<script>document.write('<script src="event.js?v='+Date.now()+'"><\/script>')</script>
-<script>document.write('<script src="names.js?v='+Date.now()+'"><\/script>')</script>
+<script>(function(){var v=Math.floor(Date.now()/60000);document.write('<script src="event.js?v='+v+'"><\/script><script src="names.js?v='+v+'"><\/script>')})()</script>
 <script>
 /* ===== Card ka andar wala hissa: mehmaan ka naam, taqreebat, countdown, rabta =====
    Link ka format asal card wala hi hai: ?<taqreeb><afraad>-<english-naam> (jaise mfb2-ali-raza),
@@ -1544,7 +1548,7 @@ tick();
 /* ---------- petals & gold particles ---------- */
 var FX=(function(){
   var cv=document.getElementById('fx'),ctx=cv.getContext('2d'),W=0,H=0,dpr=1,petalsOn=false,last=0,t=0;
-  function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+  function size(){dpr=Math.min(1.5,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
   size();addEventListener('resize',size);
   function sprite(c1,c2){var c=document.createElement('canvas');c.width=c.height=48;var g=c.getContext('2d');g.translate(24,24);
     var gr=g.createLinearGradient(-10,-20,10,20);gr.addColorStop(0,c1);gr.addColorStop(1,c2);g.fillStyle=gr;
@@ -1553,7 +1557,7 @@ var FX=(function(){
   var sp=[sprite('#fde8e2','#efc0b4'),sprite('#fffaf2','#ecdcc2'),sprite('#f8e0d4','#e5b5a2'),sprite('#f6e8cc','#dcc08c')];
   var dot=document.createElement('canvas');dot.width=dot.height=32;(function(){var g=dot.getContext('2d'),r=g.createRadialGradient(16,16,0,16,16,16);
     r.addColorStop(0,'rgba(255,246,210,1)');r.addColorStop(.25,'rgba(226,186,98,.95)');r.addColorStop(.6,'rgba(214,170,80,.3)');r.addColorStop(1,'rgba(214,170,80,0)');g.fillStyle=r;g.fillRect(0,0,32,32)})();
-  var small=(W<500),NP=reduce?6:(small?16:22),NM=reduce?12:(small?60:75),petals=[],motes=[],bursts=[];
+  var small=(W<500),NP=reduce?6:(small?16:22),NM=reduce?12:(small?34:60),petals=[],motes=[],bursts=[];
   function rnd(a,b){return a+Math.random()*(b-a)}
   function newPetal(top){return{x:rnd(0,W),y:top?rnd(-H,-20):rnd(0,H),s:rnd(11,20),vy:rnd(18,40),vx:rnd(-6,6),r:rnd(0,6.28),vr:rnd(-.9,.9),f:rnd(0,6.28),vf:rnd(1.2,2.6),ph:rnd(0,6.28),img:sp[(Math.random()*sp.length)|0]}}
   function newMote(any){return{x:rnd(0,W),y:any?rnd(0,H):H+10,r:rnd(3,8),vy:rnd(6,16),tw:rnd(.8,2.2),ph:rnd(0,6.28),dx:rnd(-4,4)}}
