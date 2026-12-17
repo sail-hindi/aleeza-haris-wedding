@@ -97,8 +97,8 @@ window.NAMES={
   "r": "Bhai Khalil ur Rehman"
  },
  "muhammad-nadeem": {
-  "u": "بھائی ندیم",
-  "r": "Bhai Nadeem"
+  "u": "بھائی ندیم صاحب",
+  "r": "Bhai Nadeem Sahab"
  },
  "muhammad-naveed-akhtar": {
   "u": "بھائی نوید اختر صاحب",
