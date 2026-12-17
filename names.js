@@ -141,8 +141,8 @@ window.NAMES={
   "r": "Muhammad Zeeshan Ali"
  },
  "sajjad-ali": {
-  "u": "بھائی سجاد",
-  "r": "Bhai Sajjad"
+  "u": "بھائی سجاد صاحب",
+  "r": "Bhai Sajjad Sahab"
  },
  "sameel-ahmad": {
   "u": "سمیل احمد",
@@ -157,12 +157,12 @@ window.NAMES={
   "r": "Shahi Bhai"
  },
  "shahzad-ahmad": {
-  "u": "بھائی شہزاد",
-  "r": "Bhai Shehzad"
+  "u": "بھائی شہزاد صاحب",
+  "r": "Bhai Shehzad Sahab"
  },
  "shakeel-ur-rehman": {
-  "u": "بھائی شکیل الرحمٰن",
-  "r": "Bhai Shakeel ur Rehman"
+  "u": "بھائی شکیل الرحمٰن صاحب",
+  "r": "Bhai Shakeel ur Rehman Sahab"
  },
  "talal-ijaz": {
   "u": "طلال اعجاز",
