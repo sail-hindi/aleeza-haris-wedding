@@ -1052,8 +1052,8 @@ window.EVCNT=null;window.EVSEL='mb';
   var slug=w.join('-'),ur=uq||UR[slug],full,tail;
   if(ur){
     /* rishte wala naam (بھائی، چاچو…) names.js mein jaisa likha hai waisa hi, جناب/صاحب nahi lagta */
-    full=/^(بھائی|چاچو|بھابھی|انکل) /.test(ur)?ur:(fem?'محترمہ ':'جناب ')+ur+(fem?' صاحبہ':(/ و /.test(ur)?' صاحبان':' صاحب'));
-    tail=(c==='f'?'آپ اور آپ کے اہلِ خانہ کا انتظار رہے گا':(c!=='1'&&c!=='x'?'آپ اور آپ کے ہمراہ کا انتظار رہے گا':'آپ کا انتظار رہے گا'));
+    full=/^(بھائی|چاچو|بھابھی|انکل) |\(مرحوم\)/.test(ur)?ur:(fem?'محترمہ ':'جناب ')+ur+(fem?' صاحبہ':(/ و /.test(ur)?' صاحبان':' صاحب'));
+    tail=/\(مرحوم\)/.test(ur)?'آپ سب کا انتظار رہے گا':(c==='f'?'آپ اور آپ کے اہلِ خانہ کا انتظار رہے گا':(c!=='1'&&c!=='x'?'آپ اور آپ کے ہمراہ کا انتظار رہے گا':'آپ کا انتظار رہے گا'));
   }else{
     var nm=(en&&en.r)||w.map(function(x){return x.charAt(0).toUpperCase()+x.slice(1)}).join(' ');
     full=(fem?'Mohtarma ':'Janab ')+nm+(fem?' sahiba':(/ & | and /i.test(nm)?' sahiban':' sahab'));

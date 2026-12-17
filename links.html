@@ -178,7 +178,7 @@ var TITLE=/^(janab|jnab|mohtarma|muhtarma|mr|mrs|ms|miss)\.?\s+/i,TAIL=/\s+(saha
 function clean(n){n=n.trim().replace(/\s+/g," ");var f=false,m;while((m=TITLE.exec(n))){if(/^(mohtarma|muhtarma|mrs|ms|miss)/i.test(m[1]))f=true;n=n.slice(m[0].length)}n=n.replace(TAIL,"");return {n:n,f:f}}
 function fixU(u){return u.replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/ه/g,"ہ").replace(/ة/g,"ۃ")}
 /* rishte wala naam (بھائی، چاچو…) card par jaisa likha ho waisa hi dikhta hai */
-var REL=/^(بھائی|چاچو|بھابھی|انکل) /;
+var REL=/^(بھائی|چاچو|بھابھی|انکل) |\(مرحوم\)/;
 function cleanU(u){u=fixU(u||"").trim().replace(/\s+/g," ").replace(/^(جناب|محترمہ|محترم)\s+/,"");return REL.test(u)?u:u.replace(/\s+(صاحبہ|صاحب)$/,"")}
 function slug(n){return n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
 function phone(p){p=(p||"").replace(/\D/g,"");if(!p)return "";if(/^00/.test(p))p=p.slice(2);if(/^0/.test(p))p="92"+p.slice(1);else if(/^3\d{9}$/.test(p))p="92"+p;return p}

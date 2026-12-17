@@ -85,8 +85,8 @@ window.NAMES={
   "r": "Muhammad Afzal"
  },
  "muhammad-akhtar-sandhu": {
-  "u": "محمد اختر سندھو",
-  "r": "Muhammad Akhtar Sandhu"
+  "u": "محمد اختر سندھو صاحب (مرحوم) بمع اہل و عیال",
+  "r": "Ahl-o-Ayal Muhammad Akhtar Sandhu Sahab (Marhoom)"
  },
  "muhammad-ghulam-mustafa": {
   "u": "بھائی غلام مصطفیٰ",
