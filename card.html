@@ -1051,7 +1051,8 @@ window.EVCNT=null;window.EVSEL='mb';
   uq=uq.replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/ه/g,'ہ').replace(/ة/g,'ۃ');
   var slug=w.join('-'),ur=uq||UR[slug],full,tail;
   if(ur){
-    full=(fem?'محترمہ ':'جناب ')+ur+(fem?' صاحبہ':(/ و /.test(ur)?' صاحبان':' صاحب'));
+    /* rishte wala naam (بھائی، چاچو…) names.js mein jaisa likha hai waisa hi, جناب/صاحب nahi lagta */
+    full=/^(بھائی|چاچو|بھابھی|انکل) /.test(ur)?ur:(fem?'محترمہ ':'جناب ')+ur+(fem?' صاحبہ':(/ و /.test(ur)?' صاحبان':' صاحب'));
     tail=(c==='f'?'آپ اور آپ کے اہلِ خانہ کا انتظار رہے گا':(c!=='1'&&c!=='x'?'آپ اور آپ کے ہمراہ کا انتظار رہے گا':'آپ کا انتظار رہے گا'));
   }else{
     var nm=(en&&en.r)||w.map(function(x){return x.charAt(0).toUpperCase()+x.slice(1)}).join(' ');

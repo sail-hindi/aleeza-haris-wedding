@@ -5,8 +5,8 @@ window.NAMES={
   "r": "Abdul Razzaq"
  },
  "adeel-ahmad": {
-  "u": "عدیل احمد",
-  "r": "Adeel Ahmad"
+  "u": "عدیل احمد اویسی",
+  "r": "Adeel Ahmad Owaisi"
  },
  "adeel-ahmad-owaisi": {
   "u": "عدیل احمد اویسی",
@@ -21,8 +21,8 @@ window.NAMES={
   "r": "Akhlaq"
  },
  "akhlaq-ahmad": {
-  "u": "اخلاق احمد",
-  "r": "Akhlaq Ahmad"
+  "u": "بھائی اخلاق",
+  "r": "Bhai Akhlaq"
  },
  "bilawal-sajawal": {
   "u": "بلاول و سجاول",
@@ -41,16 +41,16 @@ window.NAMES={
   "r": "Haji Ijaz Ahmad"
  },
  "haji-majid-ahmad-attari": {
-  "u": "حاجی ماجد احمد عطاری",
-  "r": "Haji Majid Ahmad Attari"
+  "u": "چاچو ماجد احمد",
+  "r": "Chacho Majid Ahmad"
  },
  "haji-naseer": {
   "u": "حاجی نصیر",
   "r": "Haji Naseer"
  },
  "haji-naseer-ahmad": {
-  "u": "حاجی نصیر احمد",
-  "r": "Haji Naseer Ahmad"
+  "u": "انکل نصیر احمد صاحب",
+  "r": "Uncle Naseer Ahmad Sahab"
  },
  "jamal-rafiq": {
   "u": "جمال رفیق",
@@ -69,8 +69,8 @@ window.NAMES={
   "r": "Mian Basharat"
  },
  "mohtarma-kanwal-bilal": {
-  "u": "کنول بلال",
-  "r": "Kanwal Bilal"
+  "u": "بھابھی کنول بلال",
+  "r": "Bhabhi Kanwal Bilal"
  },
  "mohtarma-shahida-ejaz": {
   "u": "شاہدہ اعجاز",
@@ -89,20 +89,20 @@ window.NAMES={
   "r": "Muhammad Akhtar Sandhu"
  },
  "muhammad-ghulam-mustafa": {
-  "u": "محمد غلام مصطفیٰ",
-  "r": "Muhammad Ghulam Mustafa"
+  "u": "بھائی غلام مصطفیٰ",
+  "r": "Bhai Ghulam Mustafa"
  },
  "muhammad-khalil-ur-rehman": {
-  "u": "محمد خلیل الرحمن",
-  "r": "Muhammad Khalil ur Rehman"
+  "u": "بھائی خلیل الرحمٰن",
+  "r": "Bhai Khalil ur Rehman"
  },
  "muhammad-nadeem": {
-  "u": "محمد ندیم",
-  "r": "Muhammad Nadeem"
+  "u": "بھائی ندیم",
+  "r": "Bhai Nadeem"
  },
  "muhammad-naveed-akhtar": {
-  "u": "محمد نوید اختر",
-  "r": "Muhammad Naveed Akhtar"
+  "u": "بھائی نوید اختر صاحب",
+  "r": "Bhai Naveed Akhtar Sb"
  },
  "muhammad-noor-ashraf": {
   "u": "محمد نور اشرف",
@@ -113,8 +113,8 @@ window.NAMES={
   "r": "Muhammad Rehman Asghar"
  },
  "muhammad-shafiq": {
-  "u": "محمد شفیق",
-  "r": "Muhammad Shafiq"
+  "u": "بھائی شفیق",
+  "r": "Bhai Shafiq"
  },
  "muhammad-shahbaz": {
   "u": "محمد شہباز",
@@ -141,8 +141,8 @@ window.NAMES={
   "r": "Muhammad Zeeshan Ali"
  },
  "sajjad-ali": {
-  "u": "سجاد علی",
-  "r": "Sajjad Ali"
+  "u": "بھائی سجاد",
+  "r": "Bhai Sajjad"
  },
  "sameel-ahmad": {
   "u": "سمیل احمد",
@@ -157,12 +157,12 @@ window.NAMES={
   "r": "Shahi Bhai"
  },
  "shahzad-ahmad": {
-  "u": "شہزاد احمد",
-  "r": "Shahzad Ahmad"
+  "u": "بھائی شہزاد",
+  "r": "Bhai Shehzad"
  },
  "shakeel-ur-rehman": {
-  "u": "شکیل الرحمن",
-  "r": "Shakeel ur Rehman"
+  "u": "بھائی شکیل الرحمٰن",
+  "r": "Bhai Shakeel ur Rehman"
  },
  "talal-ijaz": {
   "u": "طلال اعجاز",

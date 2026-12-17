@@ -177,7 +177,9 @@ function base(){var b=$("base").value.trim()||SITE_URL;if(!/^https?:\/\//i.test(
 var TITLE=/^(janab|jnab|mohtarma|muhtarma|mr|mrs|ms|miss)\.?\s+/i,TAIL=/\s+(sahab|sahib|saheb|sahiba|sb)\.?$/i;
 function clean(n){n=n.trim().replace(/\s+/g," ");var f=false,m;while((m=TITLE.exec(n))){if(/^(mohtarma|muhtarma|mrs|ms|miss)/i.test(m[1]))f=true;n=n.slice(m[0].length)}n=n.replace(TAIL,"");return {n:n,f:f}}
 function fixU(u){return u.replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/ه/g,"ہ").replace(/ة/g,"ۃ")}
-function cleanU(u){return fixU(u||"").trim().replace(/\s+/g," ").replace(/^(جناب|محترمہ|محترم)\s+/,"").replace(/\s+(صاحبہ|صاحب)$/,"")}
+/* rishte wala naam (بھائی، چاچو…) card par jaisa likha ho waisa hi dikhta hai */
+var REL=/^(بھائی|چاچو|بھابھی|انکل) /;
+function cleanU(u){u=fixU(u||"").trim().replace(/\s+/g," ").replace(/^(جناب|محترمہ|محترم)\s+/,"");return REL.test(u)?u:u.replace(/\s+(صاحبہ|صاحب)$/,"")}
 function slug(n){return n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
 function phone(p){p=(p||"").replace(/\D/g,"");if(!p)return "";if(/^00/.test(p))p=p.slice(2);if(/^0/.test(p))p="92"+p.slice(1);else if(/^3\d{9}$/.test(p))p="92"+p;return p}
 function title(n){return n.split(" ").map(function(x){return x.charAt(0).toUpperCase()+x.slice(1).toLowerCase()}).join(" ")}
@@ -203,8 +205,9 @@ function make(o){
   if(o.cc){cc={};var vs=[];e.split("").forEach(function(x){cc[x]=o.cc[x]||o.c;if(vs.indexOf(cc[x])<0)vs.push(cc[x])});if(vs.length<2){o.c=vs[0]||o.c;cc=null}}
   var code=(cc?e.split("").map(function(x){return x+cc[x]}).join(""):e+o.c)+"-"+key;
   var link=base()+"?"+code;
-  var tag=o.u?((o.f?"محترمہ ":"جناب ")+o.u+(o.f?" صاحبہ":(/ و /.test(o.u)?" صاحبان":" صاحب"))):((o.f?"Mohtarma ":"Janab ")+title(o.n)+(o.f?" Sahiba":(/ & | and /i.test(o.n)?" Sahiban":" Sahab")));
-  var greet=(o.f?"Mohtarma ":"")+title(o.n)+(o.f?" Sahiba":" Sb");
+  var rel=REL.test(o.u||"");
+  var tag=rel?o.u:o.u?((o.f?"محترمہ ":"جناب ")+o.u+(o.f?" صاحبہ":(/ و /.test(o.u)?" صاحبان":" صاحب"))):((o.f?"Mohtarma ":"Janab ")+title(o.n)+(o.f?" Sahiba":(/ & | and /i.test(o.n)?" Sahiban":" Sahab")));
+  var greet=rel?((DB[key]&&DB[key].r)||title(o.n)):(o.f?"Mohtarma ":"")+title(o.n)+(o.f?" Sahiba":" Sb");
   var txt=$("msg").value.replace(/\{naam\}/g,greet).replace(/\{taqreeb\}/g,evName(e)+" ki taqreeb").replace(/\{link\}/g,link);
   var r0={c:cc?"x":o.c,cc:cc,e:e};
   return {key:key,ent:ent,n:title(o.n),u:o.u,f:o.f,c:r0.c,cc:cc,e:e,p:o.p||"",link:link,txt:txt,tag:tag,
