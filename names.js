@@ -113,8 +113,8 @@ window.NAMES={
   "r": "Muhammad Rehman Asghar"
  },
  "muhammad-shafiq": {
-  "u": "بھائی شفیق",
-  "r": "Bhai Shafiq"
+  "u": "بھائی شفیق صاحب",
+  "r": "Bhai Shafiq Sahab"
  },
  "muhammad-shahbaz": {
   "u": "محمد شہباز",
