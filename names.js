@@ -68,6 +68,10 @@ window.NAMES={
   "u": "میاں بشارت",
   "r": "Mian Basharat"
  },
+ "mohtarma-ayesha": {
+  "u": "عائشہ",
+  "r": "Ayesha"
+ },
  "mohtarma-kanwal-bilal": {
   "u": "بھابھی کنول بلال",
   "r": "Bhabhi Kanwal Bilal"
@@ -75,6 +79,10 @@ window.NAMES={
  "mohtarma-shahida-ejaz": {
   "u": "شاہدہ اعجاز",
   "r": "Shahida Ejaz"
+ },
+ "mohtarma-warda": {
+  "u": "وردہ",
+  "r": "Warda"
  },
  "mohtarma-zainia-saleem": {
   "u": "زینیہ سلیم",
@@ -143,6 +151,10 @@ window.NAMES={
  "sajjad-ali": {
   "u": "بھائی سجاد صاحب",
   "r": "Bhai Sajjad Sahab"
+ },
+ "sameed": {
+  "u": "صمید",
+  "r": "Sameed"
  },
  "sameel-ahmad": {
   "u": "سمیل احمد",
